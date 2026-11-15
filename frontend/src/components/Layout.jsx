@@ -59,18 +59,18 @@ function Layout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#fff7f1]">
+    <div className="min-h-screen bg-[#fafafa]">
       {sidebarOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-[#090d73]/70 lg:hidden"
+          className="fixed inset-0 z-30 bg-[#1a1a2e]/70 lg:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-label="Close navigation overlay"
         />
       )}
 
       <aside
-        className={`app-sidebar fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-[#1017b8] shadow-xl transition-transform print:hidden lg:translate-x-0 ${
+        className={`app-sidebar fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-[#1a1a2e] shadow-xl transition-transform print:hidden lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -81,13 +81,13 @@ function Layout() {
           >
             <BrandLogo className="h-11 w-11 rounded-xl shadow-sm" />
             <span>
-              <span className="block text-sm font-black tracking-wide text-white">SpareOX POS</span>
-              <span className="block text-xs text-blue-100">Store operations</span>
+              <span className="block text-sm font-black tracking-wide text-white">Shop POS</span>
+              <span className="block text-xs text-gray-300">Store operations</span>
             </span>
           </NavLink>
           <button
             type="button"
-            className="rounded-lg p-2 text-blue-100 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-lg p-2 text-gray-300 hover:bg-white/10 hover:text-white lg:hidden"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close navigation"
           >
@@ -104,8 +104,8 @@ function Layout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#ff8c1a] text-[#11145f] shadow-sm"
-                    : "text-blue-50 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#b22222] text-white shadow-sm"
+                    : "text-gray-100 hover:bg-white/10 hover:text-white"
                 }`
               }
             >
@@ -117,12 +117,12 @@ function Layout() {
 
         <div className="border-t border-white/15 p-4">
           <p className="truncate text-sm font-semibold text-white">{user?.full_name}</p>
-          <p className="mt-0.5 text-xs text-blue-100">@{user?.username}</p>
+          <p className="mt-0.5 text-xs text-gray-300">@{user?.username}</p>
         </div>
       </aside>
 
       <div className="flex min-h-screen flex-col print:pl-0 lg:pl-64">
-        <header className="app-topbar sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#ffc09a] bg-white/95 px-4 shadow-sm backdrop-blur print:hidden sm:px-6 lg:px-8">
+        <header className="app-topbar sticky top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white/95 px-4 shadow-sm backdrop-blur print:hidden sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -133,7 +133,7 @@ function Layout() {
               <Menu className="h-5 w-5" />
             </button>
             <h1 className="truncate text-base font-semibold text-slate-900 sm:text-lg">
-              {activeItem?.label ?? "SpareOX POS"}
+              {activeItem?.label ?? "Shop POS"}
             </h1>
           </div>
 

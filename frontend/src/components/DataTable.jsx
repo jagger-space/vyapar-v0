@@ -28,7 +28,7 @@ function DataTable({ columns, data, loading = false, emptyMessage = "No records 
             data.map((row) => (
               <tr
                 key={typeof rowKey === "function" ? rowKey(row) : row[rowKey]}
-                className={onRowClick ? "cursor-pointer transition-colors hover:bg-orange-50/60" : undefined}
+                className={onRowClick ? "cursor-pointer transition-colors hover:bg-red-50/60" : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
                 onKeyDown={onRowClick ? (event) => {

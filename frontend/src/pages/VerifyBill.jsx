@@ -37,7 +37,7 @@ function VerifyBill() {
       setResult(verification);
       setManualCode(code);
       if (verification.possible_duplicate) toast("Previously verified QR detected", { icon: "⚠️" });
-      else toast.success("Authentic SpareOX bill verified");
+      else toast.success("Authentic Shop POS bill verified");
     } catch (error) {
       toast.error(error.response?.data?.error?.message ?? "Unable to verify this QR code");
     } finally {
@@ -84,7 +84,7 @@ function VerifyBill() {
       const scanResult = await reader.decodeFromImageUrl(url);
       await verify(scanResult.getText());
     } catch (error) {
-      toast.error("No readable SpareOX QR code was found in that image");
+      toast.error("No readable Shop POS QR code was found in that image");
       setBusy(false);
     } finally {
       URL.revokeObjectURL(url);
@@ -101,16 +101,16 @@ function VerifyBill() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Verify Bill" description="Scan the signed QR printed on a SpareOX bill. Verification is available only to signed-in store staff." />
+      <PageHeader title="Verify Bill" description="Scan the signed QR printed on a Shop POS bill. Verification is available only to signed-in store staff." />
 
       <section className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
         <div className="card overflow-hidden p-0">
-          <div className="border-b border-orange-100 bg-orange-50 px-5 py-4">
-            <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-400 text-[#11145f]"><ScanLine className="h-5 w-5" /></span><div><h2 className="font-black text-slate-950">Scan signed QR</h2><p className="text-sm text-slate-600">Use a camera, a saved photo, or a hardware scanner.</p></div></div>
+          <div className="border-b border-red-100 bg-red-50 px-5 py-4">
+            <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#b22222] text-white"><ScanLine className="h-5 w-5" /></span><div><h2 className="font-black text-slate-950">Scan signed QR</h2><p className="text-sm text-slate-600">Use a camera, a saved photo, or a hardware scanner.</p></div></div>
           </div>
 
           <div className="space-y-5 p-5">
-            <div className={`relative aspect-video overflow-hidden rounded-2xl border-2 border-dashed ${cameraActive ? "border-orange-400 bg-slate-950" : "border-slate-300 bg-slate-100"}`}>
+            <div className={`relative aspect-video overflow-hidden rounded-2xl border-2 border-dashed ${cameraActive ? "border-[#b22222] bg-slate-950" : "border-slate-300 bg-slate-100"}`}>
               <video ref={videoRef} className={`h-full w-full object-cover ${cameraActive ? "block" : "hidden"}`} muted playsInline />
               {!cameraActive && <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><Camera className="mx-auto h-10 w-10 text-slate-300" /><p className="mt-3 font-semibold text-slate-700">Camera preview</p><p className="mt-1 text-xs leading-5 text-slate-500">On an HTTP LAN address, your browser may require the photo-upload option instead.</p></div></div>}
               {cameraActive && <div className="pointer-events-none absolute inset-[14%] rounded-2xl border-2 border-white/80 shadow-[0_0_0_999px_rgba(9,13,115,0.28)]" />}
@@ -133,10 +133,10 @@ function VerifyBill() {
         <div className="space-y-4">
           {!result && <div className="card min-h-80"><EmptyState icon={ShieldCheck} title="Awaiting a signed bill" description="A successful verification checks the secret signature against the server and records this scan." /></div>}
 
-          {result && <section className={`overflow-hidden rounded-3xl border-2 bg-white shadow-sm ${state === "valid" ? "border-emerald-400" : state === "duplicate" ? "border-orange-400" : "border-red-500"}`}>
-            <div className={`p-5 ${state === "valid" ? "bg-emerald-50" : state === "duplicate" ? "bg-orange-50" : "bg-red-50"}`}>
+          {result && <section className={`overflow-hidden rounded-3xl border-2 bg-white shadow-sm ${state === "valid" ? "border-emerald-400" : state === "duplicate" ? "border-[#b22222]" : "border-red-500"}`}>
+            <div className={`p-5 ${state === "valid" ? "bg-emerald-50" : state === "duplicate" ? "bg-red-50" : "bg-red-50"}`}>
               <div className="flex gap-3">
-                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${state === "valid" ? "bg-emerald-500 text-white" : state === "duplicate" ? "bg-orange-400 text-[#11145f]" : "bg-red-600 text-white"}`}>{state === "valid" ? <CheckCircle2 className="h-6 w-6" /> : state === "duplicate" ? <TriangleAlert className="h-6 w-6" /> : <XCircle className="h-6 w-6" />}</span>
+                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${state === "valid" ? "bg-emerald-500 text-white" : state === "duplicate" ? "bg-[#b22222] text-white" : "bg-red-600 text-white"}`}>{state === "valid" ? <CheckCircle2 className="h-6 w-6" /> : state === "duplicate" ? <TriangleAlert className="h-6 w-6" /> : <XCircle className="h-6 w-6" />}</span>
                 <div><p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">Cryptographic signature valid</p><h2 className="mt-1 text-xl font-black text-slate-950">{state === "valid" ? "Authentic · first verification" : state === "duplicate" ? "Authentic · previously verified" : "Authentic signature · bill is VOID"}</h2><p className="mt-1 text-sm leading-6 text-slate-600">{state === "valid" ? "This is the first recorded scan of this signed QR." : state === "duplicate" ? "Treat this as a possible duplicate or reprint and compare the previous verification details." : "The signature is genuine, but this sale has been voided and must not be accepted."}</p></div>
               </div>
             </div>
@@ -146,7 +146,7 @@ function VerifyBill() {
 
               <div className="border-t border-slate-200 pt-4"><p className="text-xs font-black uppercase tracking-wider text-slate-400">Items</p><div className="mt-3 space-y-2">{result.bill.items.map((item, index) => <div key={`${item.product_name_snapshot}-${index}`} className="flex justify-between gap-4 text-sm"><span className="text-slate-700">{item.quantity} × {item.product_name_snapshot}</span><span className="shrink-0 font-semibold">{formatCurrency(Number(item.line_total))}</span></div>)}</div></div>
 
-              <div className={`rounded-2xl p-4 text-sm ${result.possible_duplicate ? "bg-orange-50 text-orange-950" : "bg-emerald-50 text-emerald-900"}`}><p className="font-black">Verification #{result.verification_count}</p><p className="mt-1 text-xs leading-5">Recorded {formatDateTime(result.verified_at)} by @{result.verified_by.username} ({result.verified_by.role}).</p>{result.previous_verification && <p className="mt-2 text-xs leading-5">Previous scan: {formatDateTime(result.previous_verification.last_verified_at)} by {result.previous_verification.last_verified_by}.</p>}</div>
+              <div className={`rounded-2xl p-4 text-sm ${result.possible_duplicate ? "bg-red-50 text-red-950" : "bg-emerald-50 text-emerald-900"}`}><p className="font-black">Verification #{result.verification_count}</p><p className="mt-1 text-xs leading-5">Recorded {formatDateTime(result.verified_at)} by @{result.verified_by.username} ({result.verified_by.role}).</p>{result.previous_verification && <p className="mt-2 text-xs leading-5">Previous scan: {formatDateTime(result.previous_verification.last_verified_at)} by {result.previous_verification.last_verified_by}.</p>}</div>
 
               <button className="btn w-full" type="button" onClick={() => { setResult(null); setManualCode(""); }}>Scan another bill</button>
             </div>

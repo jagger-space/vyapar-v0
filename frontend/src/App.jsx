@@ -37,12 +37,12 @@ function App() {
 
   if (!hasHydrated) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#ffc09a_0,_#ff9c70_35%,_#1017b8_100%)] px-4">
+      <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#fee2e2_0,_#fef2f2_35%,_#fafafa_100%)] px-4">
         <div className="text-center" role="status" aria-live="polite">
           <BrandLogo className="mx-auto h-16 w-16 rounded-2xl shadow-xl" />
-          <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-white">
+          <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-[#4b5563]">
             <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-            Restoring SpareOX POS…
+            Restoring Shop POS…
           </div>
         </div>
       </main>

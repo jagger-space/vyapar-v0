@@ -206,7 +206,7 @@ function Inventory() {
         render: (row) => (
           <div className="flex justify-end gap-1">
             <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" onClick={() => openEditPanel(row)} aria-label={`Edit ${row.name}`}><Edit3 className="h-4 w-4" /></button>
-            <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-orange-50 hover:text-orange-700" onClick={() => openStockModal(row)} aria-label={`Adjust ${row.name} stock`}><SlidersHorizontal className="h-4 w-4" /></button>
+            <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-[#8b1a1a]" onClick={() => openStockModal(row)} aria-label={`Adjust ${row.name} stock`}><SlidersHorizontal className="h-4 w-4" /></button>
             <button type="button" className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600" onClick={() => setDeactivateTarget(row)} aria-label={`Deactivate ${row.name}`}><Trash2 className="h-4 w-4" /></button>
           </div>
         ),
@@ -235,7 +235,7 @@ function Inventory() {
           </select>
           <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700">
             Low stock only
-            <input className="h-4 w-4 accent-orange-500" type="checkbox" checked={lowStock} onChange={(event) => { setLowStock(event.target.checked); setPage(1); }} />
+            <input className="h-4 w-4 accent-[#b22222]" type="checkbox" checked={lowStock} onChange={(event) => { setLowStock(event.target.checked); setPage(1); }} />
           </label>
         </div>
       </section>

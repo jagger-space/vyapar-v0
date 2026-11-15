@@ -41,8 +41,8 @@ function Signup() {
   };
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#ffc09a_0,_#ff9c70_35%,_#1017b8_100%)] px-4 py-10">
-      <section className="w-full max-w-md rounded-3xl border border-white/60 bg-white p-7 shadow-2xl shadow-[#090d73]/30 sm:p-9">
+    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#fee2e2_0,_#fef2f2_35%,_#fafafa_100%)] px-4 py-10">
+      <section className="w-full max-w-md rounded-3xl border border-gray-200 bg-white p-7 shadow-2xl shadow-[#6b1111]/10 sm:p-9">
         <BrandLogo variant="banner" className="mb-6 h-20 w-auto max-w-full rounded-2xl" />
 
         {created ? (
@@ -87,11 +87,11 @@ function Signup() {
             </form>
 
             <p className="mt-6 text-center text-sm text-slate-600">
-              Already approved? <Link className="font-semibold text-[#1017b8] hover:text-[#090d73]" to="/login">Sign in</Link>
+              Already approved? <Link className="font-semibold text-[#b22222] hover:text-[#6b1111]" to="/login">Sign in</Link>
             </p>
           </>
         )}
-        <footer className="mt-7 border-t border-[#ffc09a] pt-5 text-center"><DeveloperCredit /></footer>
+        <footer className="mt-7 border-t border-gray-200 pt-5 text-center"><DeveloperCredit /></footer>
       </section>
     </main>
   );

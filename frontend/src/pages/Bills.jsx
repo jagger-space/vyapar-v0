@@ -24,7 +24,7 @@ function PaymentBadge({ status }) {
   const styles = {
     PAID: "bg-emerald-100 text-emerald-700",
     UNPAID: "bg-red-100 text-red-700",
-    PARTIALLY_PAID: "bg-orange-100 text-orange-700",
+    PARTIALLY_PAID: "bg-red-100 text-[#8b1a1a]",
   };
   return <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${styles[status] ?? "bg-slate-100 text-slate-700"}`}>{status?.replaceAll("_", " ")}</span>;
 }
@@ -101,7 +101,7 @@ function Bills() {
     <div className="space-y-6">
       <PageHeader title={isAdmin ? "Bills" : "My Bills"} description={isAdmin ? "Review every completed and voided sale." : "Review sales completed under your account."} />
       <section className="card">
-        <div className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-900"><Filter className="h-4 w-4 text-orange-600" /> Filter sales</div>
+        <div className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-900"><Filter className="h-4 w-4 text-[#b22222]" /> Filter sales</div>
         <div className={`grid gap-3 ${isAdmin ? "xl:grid-cols-[1fr_1fr_1.3fr_1fr_auto]" : "sm:grid-cols-[1fr_1fr_1fr_auto]"}`}>
           <label className="block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">From</span><div className="relative"><CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input className="input pl-9" type="date" value={from} max={to || undefined} onChange={(event) => { setFrom(event.target.value); setPage(1); }} /></div></label>
           <label className="block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">To</span><div className="relative"><CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input className="input pl-9" type="date" value={to} min={from || undefined} onChange={(event) => { setTo(event.target.value); setPage(1); }} /></div></label>
@@ -111,7 +111,7 @@ function Bills() {
         </div>
       </section>
       <section className="card overflow-hidden p-0">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4"><div className="flex items-center gap-2"><ReceiptText className="h-5 w-5 text-orange-600" /><h3 className="font-bold text-slate-950">Sales history</h3></div><span className="text-sm text-slate-500">{meta.total} bill{meta.total === 1 ? "" : "s"}</span></div>
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4"><div className="flex items-center gap-2"><ReceiptText className="h-5 w-5 text-[#b22222]" /><h3 className="font-bold text-slate-950">Sales history</h3></div><span className="text-sm text-slate-500">{meta.total} bill{meta.total === 1 ? "" : "s"}</span></div>
         <DataTable columns={columns} data={bills} loading={loading} emptyMessage="No bills match these filters." onRowClick={(bill) => navigate(`/bills/${bill.id}`)} />
         <Pagination page={meta.page} limit={meta.limit} total={meta.total} onPageChange={setPage} />
       </section>

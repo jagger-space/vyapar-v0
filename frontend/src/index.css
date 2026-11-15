@@ -5,13 +5,19 @@
 @layer base {
   :root {
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #15183b;
-    background: #fff7f1;
-    --spareox-blue: #1017b8;
-    --spareox-blue-dark: #090d73;
-    --spareox-orange: #ff8c1a;
-    --spareox-peach: #ffc09a;
-    --spareox-cream: #fff7f1;
+    color: #1a1a2e;
+    background: #fafafa;
+    --brand-50: #fef2f2;
+    --brand-100: #fee2e2;
+    --brand-200: #fecaca;
+    --brand-600: #b22222;
+    --brand-700: #8b1a1a;
+    --brand-800: #6b1111;
+    --surface: #ffffff;
+    --background: #fafafa;
+    --background-alt: #f3f4f6;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4b5563;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
@@ -24,7 +30,7 @@
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background: var(--spareox-cream);
+    background: var(--background);
   }
 
   button,
@@ -37,27 +43,41 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-orange-50 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn:hover {
+    background: var(--brand-50);
+  }
+
+  .btn:focus {
+    --tw-ring-color: var(--brand-200);
   }
 
   .btn-primary {
-    border-color: var(--spareox-orange);
-    background: var(--spareox-orange);
-    color: #11145f;
+    border-color: var(--brand-600);
+    background: var(--brand-600);
+    color: #ffffff;
   }
 
   .btn-primary:hover {
-    border-color: #ff9e3d;
-    background: #ff9e3d;
+    border-color: var(--brand-700);
+    background: var(--brand-700);
   }
 
   .card {
     @apply rounded-2xl bg-white p-5 shadow-sm;
-    border: 1px solid #f3d8c8;
+    border: 1px solid #e5e7eb;
   }
 
   .input {
-    @apply block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 disabled:cursor-not-allowed disabled:bg-slate-100;
+    @apply block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none placeholder:text-slate-400 disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+
+  .input:focus {
+    border-color: var(--brand-600);
+    --tw-ring-color: var(--brand-100);
+    box-shadow: 0 0 0 2px var(--tw-ring-color);
   }
 
   .table {
@@ -65,7 +85,9 @@
   }
 
   .table th {
-    @apply border-b border-orange-100 bg-orange-50/70 px-4 py-3 font-semibold text-slate-600;
+    @apply border-b px-4 py-3 font-semibold text-slate-600;
+    border-color: var(--brand-100);
+    background: color-mix(in srgb, var(--brand-50) 70%, transparent);
   }
 
   .table td {

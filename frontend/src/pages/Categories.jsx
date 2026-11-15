@@ -80,7 +80,7 @@ function Categories() {
   };
 
   const columns = useMemo(() => [
-    { key: "name", header: "Name", render: (category) => <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-100 text-orange-700"><Tags className="h-4 w-4" /></span><span className="font-semibold text-slate-950">{category.name}</span></div> },
+    { key: "name", header: "Name", render: (category) => <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-red-100 text-[#8b1a1a]"><Tags className="h-4 w-4" /></span><span className="font-semibold text-slate-950">{category.name}</span></div> },
     { key: "description", header: "Description", render: (category) => category.description || <span className="text-slate-400">No description</span> },
     { key: "product_count", header: "Products", render: (category) => <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{category.product_count}</span> },
     {

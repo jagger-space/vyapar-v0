@@ -123,7 +123,7 @@ function Dashboard() {
   const cards = [
     { label: "Today Revenue", value: currency(kpis.today_revenue), icon: IndianRupee, tone: "bg-emerald-100 text-emerald-700" },
     { label: "Today Bills", value: new Intl.NumberFormat("en-IN").format(number(kpis.today_bills ?? kpis.today_bill_count)), icon: ReceiptText, tone: "bg-sky-100 text-sky-700" },
-    { label: "Month Revenue", value: currency(kpis.month_revenue), icon: TrendingUp, tone: "bg-orange-100 text-orange-700" },
+    { label: "Month Revenue", value: currency(kpis.month_revenue), icon: TrendingUp, tone: "bg-red-100 text-[#8b1a1a]" },
     { label: "Month Profit", value: currency(kpis.month_profit), icon: IndianRupee, tone: "bg-violet-100 text-violet-700" },
   ];
 
@@ -131,7 +131,7 @@ function Dashboard() {
     <div className="space-y-6">
       <PageHeader title="Dashboard" description="Store performance, product demand, and stock risk at a glance." />
 
-      {errors.dashboard && !loading && <div className="flex items-center gap-3 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-800"><AlertTriangle className="h-5 w-5 shrink-0" />{errors.dashboard}</div>}
+      {errors.dashboard && !loading && <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><AlertTriangle className="h-5 w-5 shrink-0" />{errors.dashboard}</div>}
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => <KpiCard key={card.label} {...card} loading={loading} />)}
@@ -143,12 +143,12 @@ function Dashboard() {
           {loading ? <Skeleton className="h-full" /> : errors.sales ? <EmptyState icon={AlertTriangle} title="Revenue chart unavailable" description={errors.sales} /> : revenueSeries.length === 0 ? <EmptyState title="No sales yet" description="Revenue will appear here as bills are completed." /> : (
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={revenueSeries} margin={{ top: 10, right: 12, left: 0, bottom: 0 }} accessibilityLayer>
-                <defs><linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#ff8c1a" stopOpacity={0.3} /><stop offset="95%" stopColor="#ff8c1a" stopOpacity={0.02} /></linearGradient></defs>
+                <defs><linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#b22222" stopOpacity={0.3} /><stop offset="95%" stopColor="#b22222" stopOpacity={0.02} /></linearGradient></defs>
                 <CartesianGrid stroke="#e2e8f0" strokeDasharray="4 4" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: "#64748b", fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} />
                 <YAxis tickFormatter={(value) => compactNumber.format(value)} tick={{ fill: "#64748b", fontSize: 11 }} tickLine={false} axisLine={false} width={48} />
                 <Tooltip formatter={(value) => [currency(value), "Revenue"]} contentStyle={{ borderRadius: 12, borderColor: "#e2e8f0" }} />
-                <Area type="monotone" dataKey="revenue" stroke="#ff8c1a" strokeWidth={3} fill="url(#revenueFill)" activeDot={{ r: 5, fill: "#1017b8" }} />
+                <Area type="monotone" dataKey="revenue" stroke="#b22222" strokeWidth={3} fill="url(#revenueFill)" activeDot={{ r: 5, fill: "#b22222" }} />
               </AreaChart>
             </ResponsiveContainer>
           )}
@@ -165,7 +165,7 @@ function Dashboard() {
                 <XAxis type="number" allowDecimals={false} tick={{ fill: "#64748b", fontSize: 11 }} tickLine={false} axisLine={false} />
                 <YAxis type="category" dataKey="name" width={150} tick={{ fill: "#334155", fontSize: 12 }} tickLine={false} axisLine={false} />
                 <Tooltip formatter={(value, name) => [name === "quantity" ? `${value} units` : currency(value), name === "quantity" ? "Sold" : "Revenue"]} contentStyle={{ borderRadius: 12, borderColor: "#e2e8f0" }} />
-                <Bar dataKey="quantity" fill="#1017b8" radius={[0, 8, 8, 0]} barSize={24} />
+                <Bar dataKey="quantity" fill="#b22222" radius={[0, 8, 8, 0]} barSize={24} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -175,7 +175,7 @@ function Dashboard() {
       <section className="card overflow-hidden p-0">
         <header className="flex items-center justify-between border-b border-slate-200 px-5 py-4"><div><h3 className="font-bold text-slate-950">Low stock</h3><p className="mt-1 text-xs text-slate-500">Products at or below their reorder level</p></div><span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">{lowStockCount} items</span></header>
         {loading ? <div className="space-y-3 p-5">{Array.from({ length: 5 }, (_, index) => <Skeleton key={index} className="h-12" />)}</div> : errors.inventory ? <EmptyState icon={AlertTriangle} title="Stock alerts unavailable" description={errors.inventory} /> : lowStock.length === 0 ? <EmptyState title="Stock levels look healthy" description="No products are currently at or below their reorder level." /> : (
-          <div className="min-h-[300px] overflow-x-auto"><table className="table min-w-full"><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th className="text-right">In stock</th><th className="text-right">Reorder at</th><th>Status</th></tr></thead><tbody>{lowStock.map((product) => <tr key={product.id}><td className="font-mono text-xs font-semibold">{product.sku}</td><td className="font-semibold text-slate-950">{product.name}</td><td>{product.category}</td><td className="text-right font-bold">{product.stock}</td><td className="text-right">{product.reorder}</td><td><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${product.stock === 0 ? "bg-red-100 text-red-700" : "bg-orange-100 text-orange-700"}`}>{product.stock === 0 ? "Out of stock" : "Low stock"}</span></td></tr>)}</tbody></table></div>
+          <div className="min-h-[300px] overflow-x-auto"><table className="table min-w-full"><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th className="text-right">In stock</th><th className="text-right">Reorder at</th><th>Status</th></tr></thead><tbody>{lowStock.map((product) => <tr key={product.id}><td className="font-mono text-xs font-semibold">{product.sku}</td><td className="font-semibold text-slate-950">{product.name}</td><td>{product.category}</td><td className="text-right font-bold">{product.stock}</td><td className="text-right">{product.reorder}</td><td><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${product.stock === 0 ? "bg-red-100 text-red-700" : "bg-red-100 text-[#8b1a1a]"}`}>{product.stock === 0 ? "Out of stock" : "Low stock"}</span></td></tr>)}</tbody></table></div>
         )}
       </section>
     </div>

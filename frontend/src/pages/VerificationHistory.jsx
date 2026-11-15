@@ -52,12 +52,12 @@ function VerificationHistory() {
     {
       key: "bill_number",
       header: "Bill #",
-      render: (entry) => <span className="font-mono font-bold text-[#1017b8]">{entry.bill_number}</span>,
+      render: (entry) => <span className="font-mono font-bold text-[#b22222]">{entry.bill_number}</span>,
     },
     {
       key: "scan_number",
       header: "Verification",
-      render: (entry) => <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-black ${entry.scan_number === 1 ? "bg-emerald-100 text-emerald-700" : "bg-orange-100 text-orange-800"}`}>{entry.scan_number === 1 ? "First scan" : `Repeat #${entry.scan_number}`}</span>,
+      render: (entry) => <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-black ${entry.scan_number === 1 ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-800"}`}>{entry.scan_number === 1 ? "First scan" : `Repeat #${entry.scan_number}`}</span>,
     },
     {
       key: "verifier",
@@ -95,8 +95,8 @@ function VerificationHistory() {
       <PageHeader title="Verification History" description="Administrator audit trail of every successful signed-bill verification, including repeat scans." />
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <article className="card flex items-center gap-4"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-100 text-[#1017b8]"><ShieldCheck className="h-6 w-6" /></span><div><p className="text-sm font-semibold text-slate-500">Matching verification events</p><p className="mt-1 text-2xl font-black text-slate-950">{meta.total}</p></div></article>
-        <article className="card flex items-center gap-4"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-orange-100 text-orange-700"><History className="h-6 w-6" /></span><div><p className="text-sm font-semibold text-slate-500">Audit detail</p><p className="mt-1 text-sm font-bold text-slate-900">Timestamp includes seconds and timezone</p></div></article>
+        <article className="card flex items-center gap-4"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-red-100 text-[#b22222]"><ShieldCheck className="h-6 w-6" /></span><div><p className="text-sm font-semibold text-slate-500">Matching verification events</p><p className="mt-1 text-2xl font-black text-slate-950">{meta.total}</p></div></article>
+        <article className="card flex items-center gap-4"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-red-100 text-[#8b1a1a]"><History className="h-6 w-6" /></span><div><p className="text-sm font-semibold text-slate-500">Audit detail</p><p className="mt-1 text-sm font-bold text-slate-900">Timestamp includes seconds and timezone</p></div></article>
       </section>
 
       <section className="card">
@@ -110,7 +110,7 @@ function VerificationHistory() {
       </section>
 
       <section className="card overflow-hidden p-0">
-        <div className="flex items-center justify-between border-b border-orange-100 px-5 py-4"><div className="flex items-center gap-2"><History className="h-5 w-5 text-orange-600" /><h2 className="font-black text-slate-950">Signed bill verification log</h2></div><span className="text-sm text-slate-500">Newest first</span></div>
+        <div className="flex items-center justify-between border-b border-red-100 px-5 py-4"><div className="flex items-center gap-2"><History className="h-5 w-5 text-[#b22222]" /><h2 className="font-black text-slate-950">Signed bill verification log</h2></div><span className="text-sm text-slate-500">Newest first</span></div>
         <DataTable columns={columns} data={history} loading={loading} emptyMessage="No bill verifications match these filters." onRowClick={(entry) => navigate(`/bills/${entry.bill_id}`)} />
         <Pagination page={meta.page} limit={meta.limit} total={meta.total} onPageChange={setPage} />
       </section>

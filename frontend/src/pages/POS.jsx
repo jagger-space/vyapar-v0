@@ -171,7 +171,7 @@ function POS() {
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(380px,2fr)]">
         <section className="min-w-0 space-y-5">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-orange-700">Point of sale</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8b1a1a]">Point of sale</p>
             <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Select products</h2>
@@ -206,7 +206,7 @@ function POS() {
                 type="button"
                 className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   selectedCategory === ""
-                    ? "bg-[#1017b8] text-white"
+                    ? "bg-[#b22222] text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
                 onClick={() => setSelectedCategory("")}
@@ -219,7 +219,7 @@ function POS() {
                   type="button"
                   className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     selectedCategory === category.id
-                      ? "bg-[#1017b8] text-white"
+                      ? "bg-[#b22222] text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                   onClick={() => setSelectedCategory(category.id)}
@@ -236,7 +236,7 @@ function POS() {
           {loadingProducts ? (
             <div className="grid min-h-64 place-items-center rounded-2xl border border-dashed border-slate-300 bg-white/60">
               <div className="flex items-center gap-3 text-sm font-medium text-slate-600">
-                <LoaderCircle className="h-5 w-5 animate-spin text-orange-600" /> Loading products…
+                <LoaderCircle className="h-5 w-5 animate-spin text-[#b22222]" /> Loading products…
               </div>
             </div>
           ) : loadError ? (
@@ -267,12 +267,12 @@ function POS() {
                   <button
                     key={product.id}
                     type="button"
-                    className="group flex min-h-44 flex-col rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="group flex min-h-44 flex-col rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-200 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     onClick={() => handleAddProduct(product)}
                     disabled={outOfStock}
                   >
                     <div className="flex w-full items-start justify-between gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 transition group-hover:bg-orange-100 group-hover:text-orange-700">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 transition group-hover:bg-red-100 group-hover:text-[#8b1a1a]">
                         <Package className="h-5 w-5" />
                       </span>
                       <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
@@ -299,14 +299,14 @@ function POS() {
 
         <aside className="xl:sticky xl:top-24">
           <form className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60" onSubmit={handleSubmit}>
-            <div className="flex items-center justify-between border-b border-blue-900 bg-[#1017b8] px-5 py-4 text-white">
+            <div className="flex items-center justify-between border-b border-[#6b1111] bg-[#b22222] px-5 py-4 text-white">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ff8c1a] text-[#11145f]">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#b22222] text-white">
                   <ShoppingCart className="h-5 w-5" />
                 </span>
                 <div>
                   <h2 className="font-bold">Current cart</h2>
-                  <p className="text-xs text-blue-100">{itemCount} {itemCount === 1 ? "item" : "items"}</p>
+                  <p className="text-xs text-gray-300">{itemCount} {itemCount === 1 ? "item" : "items"}</p>
                 </div>
               </div>
               {items.length > 0 && (

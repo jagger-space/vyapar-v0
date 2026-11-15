@@ -15,7 +15,7 @@ function BillVerificationQr({ code, size = 150, className = "" }) {
       width: size,
       margin: 2,
       errorCorrectionLevel: "M",
-      color: { dark: "#1017B8FF", light: "#FFFFFFFF" },
+      color: { dark: "#B22222FF", light: "#FFFFFFFF" },
     }).then((url) => {
       if (active) setSource(url);
     });
@@ -37,7 +37,7 @@ function BillVerificationQr({ code, size = 150, className = "" }) {
         className="rounded-xl border border-slate-200 bg-white p-1"
       />
       <figcaption className="mt-2 max-w-44 text-center text-[10px] font-semibold leading-4 text-slate-500">
-        Signed by SpareOX POS · Verify in the staff app
+        Signed by Shop POS · Verify in the staff app
       </figcaption>
     </figure>
   );

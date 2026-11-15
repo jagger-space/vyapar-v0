@@ -9,28 +9,24 @@ const outputFile = path.join(outputDirectory, "shop-pos-user-guide.pdf");
 const assetDirectory = path.resolve(scriptDirectory, "../src/assets");
 
 const pdf = await PDFDocument.create();
-pdf.setTitle("SpareOX POS User Guide");
-pdf.setAuthor("SpareOX · Prepared with Love by Jugger.space");
+pdf.setTitle("Shop POS User Guide");
+pdf.setAuthor("Shop POS · Prepared with Love by Jugger.space");
 pdf.setSubject("Administrator and store associate operating guide");
-pdf.setKeywords(["SpareOX POS", "Jugger.space", "point of sale", "administrator", "associate", "billing", "inventory"]);
+pdf.setKeywords(["Shop POS", "Jugger.space", "point of sale", "administrator", "associate", "billing", "inventory"]);
 pdf.setCreationDate(new Date("2026-11-15T00:00:00+05:30"));
 
 const regular = await pdf.embedFont(StandardFonts.Helvetica);
 const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
 const mono = await pdf.embedFont(StandardFonts.Courier);
-const [spareOxMark, spareOxBanner, juggerMark] = await Promise.all([
-  pdf.embedPng(await readFile(path.join(assetDirectory, "LOGO.png"))),
-  pdf.embedPng(await readFile(path.join(assetDirectory, "LOGO_BANNER.png"))),
-  pdf.embedPng(await readFile(path.join(assetDirectory, "LOGO_JS.png"))),
-]);
+const juggerMark = await pdf.embedPng(await readFile(path.join(assetDirectory, "LOGO_JS.png")));
 const pageSize = [595.28, 841.89];
 const palette = {
-  ink: rgb(0.04, 0.06, 0.3),
-  slate: rgb(0.28, 0.34, 0.43),
-  muted: rgb(0.48, 0.53, 0.61),
-  line: rgb(0.86, 0.88, 0.91),
-  amber: rgb(1, 0.55, 0.1),
-  amberLight: rgb(1, 0.94, 0.88),
+  ink: rgb(0.1, 0.1, 0.18),
+  slate: rgb(0.29, 0.33, 0.39),
+  muted: rgb(0.42, 0.45, 0.5),
+  line: rgb(0.9, 0.91, 0.92),
+  brand: rgb(0.7, 0.13, 0.13),
+  brandLight: rgb(1, 0.95, 0.95),
   green: rgb(0.05, 0.52, 0.31),
   greenLight: rgb(0.88, 0.97, 0.92),
   red: rgb(0.75, 0.12, 0.16),
@@ -40,9 +36,46 @@ const palette = {
 
 let page;
 let cursorY;
-let runningTitle = "SpareOX POS User Guide";
+let runningTitle = "Shop POS User Guide";
 
 const clean = (value) => String(value).replace(/[^\x20-\x7E]/g, "-");
+
+function drawShopMark(targetPage, x, y, size) {
+  const stroke = Math.max(1.2, size * 0.055);
+  targetPage.drawRectangle({ x, y, width: size, height: size, color: palette.brand });
+  targetPage.drawRectangle({
+    x: x + size * 0.22,
+    y: y + size * 0.2,
+    width: size * 0.56,
+    height: size * 0.42,
+    borderColor: palette.white,
+    borderWidth: stroke,
+  });
+  targetPage.drawLine({
+    start: { x: x + size * 0.17, y: y + size * 0.62 },
+    end: { x: x + size * 0.83, y: y + size * 0.62 },
+    thickness: stroke,
+    color: palette.white,
+  });
+  targetPage.drawLine({
+    start: { x: x + size * 0.25, y: y + size * 0.78 },
+    end: { x: x + size * 0.75, y: y + size * 0.78 },
+    thickness: stroke,
+    color: palette.white,
+  });
+  targetPage.drawLine({
+    start: { x: x + size * 0.25, y: y + size * 0.78 },
+    end: { x: x + size * 0.17, y: y + size * 0.62 },
+    thickness: stroke,
+    color: palette.white,
+  });
+  targetPage.drawLine({
+    start: { x: x + size * 0.75, y: y + size * 0.78 },
+    end: { x: x + size * 0.83, y: y + size * 0.62 },
+    thickness: stroke,
+    color: palette.white,
+  });
+}
 
 function wrapText(text, font, size, maxWidth) {
   const words = clean(text).split(/\s+/);
@@ -64,9 +97,9 @@ function addPage(title = runningTitle) {
   runningTitle = title;
   page = pdf.addPage(pageSize);
   const { width, height } = page.getSize();
-  page.drawRectangle({ x: 0, y: height - 18, width, height: 18, color: palette.amber });
-  page.drawImage(spareOxMark, { x: 44, y: height - 52, width: 20, height: 20 });
-  page.drawText("SPAREOX POS", { x: 70, y: height - 47, size: 9, font: bold, color: palette.ink });
+  page.drawRectangle({ x: 0, y: height - 18, width, height: 18, color: palette.brand });
+  drawShopMark(page, 44, height - 52, 20);
+  page.drawText("SHOP POS", { x: 70, y: height - 47, size: 9, font: bold, color: palette.ink });
   page.drawText(clean(title), { x: 149, y: height - 47, size: 9, font: regular, color: palette.muted });
   page.drawLine({ start: { x: 44, y: height - 59 }, end: { x: width - 44, y: height - 59 }, thickness: 0.7, color: palette.line });
   cursorY = height - 88;
@@ -100,7 +133,7 @@ function paragraph(text, options = {}) {
 function bullet(text, marker = "-") {
   const lines = wrapText(text, regular, 10, 477);
   ensureSpace(lines.length * 15 + 5);
-  page.drawText(marker, { x: 51, y: cursorY, size: 10, font: bold, color: palette.amber });
+  page.drawText(marker, { x: 51, y: cursorY, size: 10, font: bold, color: palette.brand });
   for (const line of lines) {
     page.drawText(line, { x: 67, y: cursorY, size: 10, font: regular, color: palette.slate });
     cursorY -= 15;
@@ -112,9 +145,9 @@ function numbered(items) {
   items.forEach((text, index) => bullet(text, `${index + 1}.`));
 }
 
-function callout(title, text, tone = "amber") {
-  const fill = tone === "red" ? palette.redLight : tone === "green" ? palette.greenLight : palette.amberLight;
-  const accent = tone === "red" ? palette.red : tone === "green" ? palette.green : palette.amber;
+function callout(title, text, tone = "brand") {
+  const fill = tone === "red" ? palette.redLight : tone === "green" ? palette.greenLight : palette.brandLight;
+  const accent = tone === "red" ? palette.red : tone === "green" ? palette.green : palette.brand;
   const lines = wrapText(text, regular, 9.5, 459);
   const height = 38 + lines.length * 14;
   ensureSpace(height + 10);
@@ -133,16 +166,17 @@ page = pdf.addPage(pageSize);
 {
   const { width, height } = page.getSize();
   page.drawRectangle({ x: 0, y: 0, width, height, color: palette.ink });
-  page.drawRectangle({ x: 0, y: height - 26, width, height: 26, color: palette.amber });
-  page.drawImage(spareOxBanner, { x: 44, y: height - 244, width: 255, height: 133 });
-  page.drawText("SPAREOX POS", { x: 44, y: height - 276, size: 13, font: bold, color: palette.amber });
+  page.drawRectangle({ x: 0, y: height - 26, width, height: 26, color: palette.brand });
+  drawShopMark(page, 44, height - 230, 76);
+  page.drawText("SHOP POS", { x: 140, y: height - 192, size: 24, font: bold, color: palette.white });
+  page.drawText("STORE OPERATIONS", { x: 140, y: height - 216, size: 9, font: bold, color: palette.brand });
   page.drawText("System User Guide", { x: 44, y: height - 324, size: 34, font: bold, color: palette.white });
   page.drawText("Administrator and Store Associate", { x: 44, y: height - 358, size: 16, font: regular, color: rgb(0.78, 0.82, 0.88) });
-  page.drawLine({ start: { x: 44, y: height - 395 }, end: { x: width - 44, y: height - 395 }, thickness: 2, color: palette.amber });
+  page.drawLine({ start: { x: 44, y: height - 395 }, end: { x: width - 44, y: height - 395 }, thickness: 2, color: palette.brand });
   page.drawText("Billing - Inventory - Payments - Reports - Security", { x: 44, y: height - 427, size: 11, font: regular, color: rgb(0.78, 0.82, 0.88) });
   page.drawText("Version 1.0", { x: 44, y: 116, size: 10, font: bold, color: palette.white });
   page.drawText("Updated 15 November 2026", { x: 44, y: 97, size: 9, font: regular, color: rgb(0.65, 0.7, 0.78) });
-  page.drawText("LAN-only operation guide", { x: 44, y: 78, size: 9, font: regular, color: palette.amber });
+  page.drawText("LAN-only operation guide", { x: 44, y: 78, size: 9, font: regular, color: palette.brand });
   page.drawImage(juggerMark, { x: 44, y: 59, width: 22, height: 22 });
   page.drawText("Prepared with Love by Jugger.space", { x: 74, y: 66, size: 8.5, font: bold, color: palette.white });
   page.drawText("https://jugger.space/", { x: 74, y: 54, size: 7.5, font: regular, color: rgb(0.65, 0.7, 0.78) });
@@ -150,13 +184,13 @@ page = pdf.addPage(pageSize);
 
 addPage("Getting started");
 heading("1. Getting started");
-paragraph("SpareOX POS is designed for store operations on a private local network. Use the web address supplied by your administrator, normally http://<server>:8080. Do not expose the application directly to the public internet.");
+paragraph("Shop POS is designed for store operations on a private local network. Use the web address supplied by your administrator, normally http://<server>:8080. Do not expose the application directly to the public internet.");
 heading("Roles", 2);
 bullet("ADMIN: Full access to dashboard, POS, inventory changes, bills, users, categories, insights, bill templates, backups, and system reset controls.");
 bullet("ASSOCIATE: Access to POS billing, read-only inventory, their own bills, payment updates for their bills, password settings, and this guide.");
 heading("Sign in and session safety", 2);
 numbered([
-  "Open the SpareOX POS web address on a device connected to the store LAN.",
+  "Open the Shop POS web address on a device connected to the store LAN.",
   "Enter your username and password. Never share an administrator password.",
   "Use Logout when leaving a shared terminal. A system reset or account deletion immediately invalidates the session.",
 ]);
@@ -169,7 +203,7 @@ heading("2. Store associate quick start");
 heading("Create a bill", 2);
 numbered([
   "Open POS (Billing). Search by product name or SKU, or select a category chip.",
-  "Select a product to add it to the cart. Use plus and minus controls to change quantity. SpareOX POS prevents quantities above available stock.",
+  "Select a product to add it to the cart. Use plus and minus controls to change quantity. Shop POS prevents quantities above available stock.",
   "Optionally enter customer name and phone, discount percentage, and tax percentage. The system calculates the discount amount from the subtotal.",
   "Choose Paid, Unpaid, or Partially paid before checkout. For a partial payment, enter the amount received.",
   "Review subtotal, discount, tax, total, paid amount, and balance, then select Complete Bill.",
@@ -195,8 +229,8 @@ numbered([
   "Select Save payment. The balance updates immediately.",
 ]);
 heading("Print a bill", 2);
-paragraph("Select Print from the bill detail page or completion receipt. With no uploaded template, SpareOX POS uses its standard A5-friendly receipt. With a template, SpareOX POS opens a generated PDF that combines the store background with invoice details.");
-callout("PDF viewer", "The generated PDF opens in a new browser tab. Use the browser PDF viewer's Print or Download control. Allow pop-ups for the SpareOX POS LAN address if the tab does not open.");
+paragraph("Select Print from the bill detail page or completion receipt. With no uploaded template, Shop POS uses its standard A5-friendly receipt. With a template, Shop POS opens a generated PDF that combines the store background with invoice details.");
+callout("PDF viewer", "The generated PDF opens in a new browser tab. Use the browser PDF viewer's Print or Download control. Allow pop-ups for the Shop POS LAN address if the tab does not open.");
 heading("Verify the signed QR", 2);
 numbered([
   "Sign in as an administrator or associate and open Verify Bill.",
@@ -204,7 +238,7 @@ numbered([
   "A first scan shows Authentic - first verification. A later scan shows Authentic - previously verified and the prior verifier and time.",
   "Treat repeated scans as a possible duplicate or reprint. Compare the physical bill, bill number, amount, items, and prior verification details before accepting it.",
 ]);
-callout("QR privacy", "The printed QR contains an opaque token and a tamper-evident signature, not customer or sale details. Only signed-in SpareOX staff can ask the server to verify it.", "green");
+callout("QR privacy", "The printed QR contains an opaque token and a tamper-evident signature, not customer or sale details. Only signed-in Shop POS staff can ask the server to verify it.", "green");
 heading("Void bills", 2);
 paragraph("Only an administrator can void a completed bill. Voiding restores stock for products that still exist, records return transactions, marks the sale VOID, and clears its paid amount.");
 
@@ -216,10 +250,10 @@ heading("Change your password", 2);
 numbered([
   "Open Settings from the sidebar.",
   "Enter your current password, new password, and confirmation.",
-  "Select Change password. SpareOX POS signs you out; sign in again using the new password.",
+  "Select Change password. Shop POS signs you out; sign in again using the new password.",
 ]);
 heading("Download this guide", 2);
-paragraph("Open Settings and select Download PDF guide. The guide is served by the local SpareOX POS server and does not require internet access.");
+paragraph("Open Settings and select Download PDF guide. The guide is served by the local Shop POS server and does not require internet access.");
 heading("Associate troubleshooting", 2);
 bullet("Cannot sign in: confirm the username and password, then ask an administrator whether the account is active.");
 bullet("No products appear: ask an administrator to add inventory or clear active filters.");
@@ -251,9 +285,9 @@ heading("Branded PDF bill template", 2);
 numbered([
   "Open Settings and locate Branded bill template.",
   "Prepare a PDF up to 5 MB containing the store logo, address, business or tax number, and decorative layout.",
-  "Keep the lower two-thirds readable because SpareOX POS overlays invoice rows, payment status, and totals there.",
+  "Keep the lower two-thirds readable because Shop POS overlays invoice rows, payment status, and totals there.",
   "Upload and preview the PDF. Future receipt printing automatically uses its first page as the background.",
-  "Use Remove to restore the standard SpareOX POS receipt.",
+  "Use Remove to restore the standard Shop POS receipt.",
 ]);
 callout("Template safety", "Only administrators can upload or remove a template. Both roles can print bills with the active template. Uploaded templates are stored inside PostgreSQL and are included in database backups.");
 heading("Backup before destructive work", 2);
@@ -264,10 +298,10 @@ heading("7. Destructive administration");
 callout("Warning", "These controls cannot be undone. Create and verify a database backup before continuing.", "red");
 heading("Erase inventory data", 2);
 paragraph("Settings -> Erase inventory permanently removes products, categories, and inventory transactions while retaining users, bills, and bill item snapshots. Type ERASE INVENTORY exactly to continue.");
-heading("Hard-reset SpareOX POS", 2);
+heading("Hard-reset Shop POS", 2);
 paragraph("Hard reset deletes every user, role assignment, bill, bill item, product, category, inventory transaction, and uploaded template. It preserves the database schema and migration history.");
 numbered([
-  "Open Settings -> Hard-reset SpareOX POS.",
+  "Open Settings -> Hard-reset Shop POS.",
   "Create a verified database backup.",
   "Enter the existing FIRST_ADMIN_BOOTSTRAP_PASSWORD.",
   "Type HARD RESET SHOP POS exactly and confirm Delete everything.",
@@ -281,7 +315,7 @@ heading("8. Security checklist and support");
 bullet("Change default admin and associate passwords before live operation.");
 bullet("Use a long random JWT_SECRET, database password, bootstrap password, and pgAdmin password.");
 bullet("Use a separate long random BILL_SIGNING_SECRET and keep it stable. Changing it invalidates previously printed bill signatures.");
-bullet("Keep SpareOX POS on a trusted LAN. Restrict ports 4000, 5050, 5432, and 8080 at the router and firewall.");
+bullet("Keep Shop POS on a trusted LAN. Restrict ports 4000, 5050, 5432, and 8080 at the router and firewall.");
 bullet("Give ADMIN access only to trusted owners or managers. Keep at least one backup administrator.");
 bullet("Back up PostgreSQL regularly and test restoring backups on a separate system.");
 bullet("Log out shared terminals and lock the operating-system session when unattended.");
@@ -299,10 +333,10 @@ pages.forEach((currentPage, index) => {
   const { width } = currentPage.getSize();
   currentPage.drawLine({ start: { x: 44, y: 48 }, end: { x: width - 44, y: 48 }, thickness: 0.6, color: index === 0 ? rgb(0.24, 0.28, 0.35) : palette.line });
   if (index === 0) {
-    currentPage.drawText("SpareOX POS v1.0 - LAN only", { x: 44, y: 29, size: 7.4, font: regular, color: rgb(0.65, 0.7, 0.78) });
+    currentPage.drawText("Shop POS v1.0 - LAN only", { x: 44, y: 29, size: 7.4, font: regular, color: rgb(0.65, 0.7, 0.78) });
   } else {
     currentPage.drawImage(juggerMark, { x: 44, y: 25, width: 14, height: 14 });
-    currentPage.drawText("SpareOX POS - Prepared with Love by Jugger.space", { x: 64, y: 29, size: 7.4, font: regular, color: palette.muted });
+    currentPage.drawText("Shop POS - Prepared with Love by Jugger.space", { x: 64, y: 29, size: 7.4, font: regular, color: palette.muted });
   }
   const pageLabel = `${index + 1} / ${pages.length}`;
   currentPage.drawText(pageLabel, { x: width - 44 - mono.widthOfTextAtSize(pageLabel, 8), y: 31, size: 8, font: mono, color: index === 0 ? rgb(0.65, 0.7, 0.78) : palette.muted });

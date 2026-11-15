@@ -19,7 +19,7 @@ function ConfirmDialog({ open, onClose, onConfirm, title, message, confirmLabel 
       }
     >
       <div className="flex gap-4">
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tone === "danger" ? "bg-red-100 text-red-600" : "bg-orange-100 text-orange-700"}`}>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tone === "danger" ? "bg-red-100 text-red-600" : "bg-red-100 text-[#8b1a1a]"}`}>
           <AlertTriangle className="h-5 w-5" />
         </span>
         <p className="pt-1 text-sm leading-6 text-slate-600">{message}</p>

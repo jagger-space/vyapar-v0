@@ -49,10 +49,10 @@ function SetupAdmin() {
   };
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#ffc09a_0,_#ff9c70_35%,_#1017b8_100%)] px-4 py-10">
-      <section className="w-full max-w-lg rounded-3xl border border-white/60 bg-white p-7 shadow-2xl shadow-[#090d73]/30 sm:p-9">
+    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#fee2e2_0,_#fef2f2_35%,_#fafafa_100%)] px-4 py-10">
+      <section className="w-full max-w-lg rounded-3xl border border-gray-200 bg-white p-7 shadow-2xl shadow-[#6b1111]/10 sm:p-9">
         <BrandLogo variant="banner" className="mb-6 h-20 w-auto max-w-full rounded-2xl" />
-        <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-orange-400 text-[#11145f]">
+        <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-[#b22222] text-white">
           <ShieldCheck className="h-7 w-7" aria-hidden="true" />
         </span>
         <h1 className="text-3xl font-bold tracking-tight text-slate-950">Configure first administrator</h1>
@@ -90,9 +90,9 @@ function SetupAdmin() {
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
-          Already configured? <Link className="font-semibold text-[#1017b8]" to="/login">Return to sign in</Link>
+          Already configured? <Link className="font-semibold text-[#b22222]" to="/login">Return to sign in</Link>
         </p>
-        <footer className="mt-7 border-t border-[#ffc09a] pt-5 text-center"><DeveloperCredit /></footer>
+        <footer className="mt-7 border-t border-gray-200 pt-5 text-center"><DeveloperCredit /></footer>
       </section>
     </main>
   );

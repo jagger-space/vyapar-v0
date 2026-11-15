@@ -37,7 +37,7 @@ export async function openTemplatedBillPdf(bill) {
           width: 260,
           margin: 2,
           errorCorrectionLevel: "M",
-          color: { dark: "#1017B8FF", light: "#FFFFFFFF" },
+          color: { dark: "#B22222FF", light: "#FFFFFFFF" },
         }))
       : null;
     const items = bill.items ?? [];
@@ -152,7 +152,7 @@ export async function openTemplatedBillPdf(bill) {
         font: bold,
         color: rgb(0.06, 0.09, 0.72),
       });
-      lastPage.page.drawText("Verify in SpareOX staff app", {
+      lastPage.page.drawText("Verify in Shop POS staff app", {
         x: lastPage.margin + 70,
         y: 58,
         size: 7.5,

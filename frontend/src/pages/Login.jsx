@@ -44,11 +44,11 @@ function Login() {
   };
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#ffc09a_0,_#ff9c70_35%,_#1017b8_100%)] px-4 py-10">
-      <section className="w-full max-w-md rounded-3xl border border-white/60 bg-white p-7 shadow-2xl shadow-[#090d73]/30 sm:p-9">
+    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#fee2e2_0,_#fef2f2_35%,_#fafafa_100%)] px-4 py-10">
+      <section className="w-full max-w-md rounded-3xl border border-gray-200 bg-white p-7 shadow-2xl shadow-[#6b1111]/10 sm:p-9">
         <div className="mb-8">
           <BrandLogo variant="banner" className="mb-6 h-20 w-auto max-w-full rounded-2xl" />
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1017b8]">SpareOX POS</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b22222]">Shop POS</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Sign in to your store</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">Use your staff account to continue to billing and inventory.</p>
         </div>
@@ -94,7 +94,7 @@ function Login() {
         <div className="mt-6 space-y-2 text-center text-sm text-slate-600">
           <p>
             Need a staff account?{" "}
-            <Link className="font-semibold text-[#1017b8] hover:text-[#090d73]" to="/signup">
+            <Link className="font-semibold text-[#b22222] hover:text-[#6b1111]" to="/signup">
               Request access
             </Link>
           </p>
@@ -106,9 +106,9 @@ function Login() {
           </p>
         </div>
 
-        <footer className="mt-7 space-y-3 border-t border-[#ffc09a] pt-5 text-center">
+        <footer className="mt-7 space-y-3 border-t border-gray-200 pt-5 text-center">
           <DeveloperCredit />
-          <p className="text-[11px] font-medium text-slate-400">SpareOX POS v1.0 · LAN only</p>
+          <p className="text-[11px] font-medium text-slate-400">Shop POS v1.0 · LAN only</p>
         </footer>
       </section>
     </main>

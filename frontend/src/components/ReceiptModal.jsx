@@ -44,7 +44,7 @@ function ReceiptModal({ bill, onClose }) {
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5 print:hidden">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-orange-700">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-100 text-[#8b1a1a]">
               <ReceiptText className="h-5 w-5" />
             </span>
             <div>
@@ -60,7 +60,7 @@ function ReceiptModal({ bill, onClose }) {
         <div className="p-6 sm:p-8 print:p-8">
           <div className="text-center">
             <BrandLogo variant="banner" className="mx-auto mb-3 h-14 w-auto max-w-[190px] rounded-xl" />
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#1017b8]">SpareOX POS</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#b22222]">Shop POS</p>
             <h3 className="mt-2 text-2xl font-black text-slate-950">Tax Invoice</h3>
             <p className="mt-1 font-mono text-sm font-semibold text-slate-600">{bill.bill_number}</p>
           </div>
@@ -96,9 +96,9 @@ function ReceiptModal({ bill, onClose }) {
             <div className="flex justify-between"><dt className="text-slate-500">Balance</dt><dd className="font-medium">{formatCurrency(Number(bill.total_amount) - Number(bill.amount_paid))}</dd></div>
           </dl>
 
-          <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/50 p-4 text-center">
+          <div className="mt-6 rounded-2xl border border-red-100 bg-red-50/50 p-4 text-center">
             <BillVerificationQr code={bill.verification_code} size={132} />
-            <p className="mt-2 text-[10px] leading-4 text-slate-500">Only signed-in SpareOX staff can validate this secret code. Repeated scans are recorded as possible duplicates.</p>
+            <p className="mt-2 text-[10px] leading-4 text-slate-500">Only signed-in Shop POS staff can validate this secret code. Repeated scans are recorded as possible duplicates.</p>
           </div>
 
           <div className="mt-7 space-y-2 text-center text-xs text-slate-500"><p>Thank you for your purchase.</p><DeveloperCredit compact /></div>
