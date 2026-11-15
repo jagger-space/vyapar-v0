@@ -19,7 +19,10 @@ const createUserSchema = z
       .trim()
       .min(3)
       .max(50)
-      .regex(/^[A-Za-z0-9._-]+$/, "Username contains invalid characters"),
+      .regex(
+        /^[A-Za-z0-9][A-Za-z0-9._@+-]*$/,
+        "Use only letters, numbers, and . _ @ + - in the username",
+      ),
     password: passwordSchema,
     full_name: z.string().trim().min(1).max(100),
     role: roleSchema,
@@ -145,14 +148,13 @@ const usersRoutes = async (fastify) => {
         throw httpError(
           403,
           "SELF_DELETE_FORBIDDEN",
-          "You cannot deactivate your own account",
+          "You cannot delete your own account",
         );
       }
 
       const result = await fastify.pg.query(
         `
-          UPDATE users
-          SET is_active = FALSE, updated_at = NOW()
+          DELETE FROM users
           WHERE id = $1
           RETURNING ${publicUserColumns}
         `,
@@ -162,6 +164,11 @@ const usersRoutes = async (fastify) => {
       if (result.rowCount === 0) {
         throw httpError(404, "USER_NOT_FOUND", "User not found");
       }
+
+      request.log.warn(
+        { actorId: request.user.id, deletedUserId: id },
+        "Administrator permanently deleted a user",
+      );
 
       return { user: result.rows[0] };
     },

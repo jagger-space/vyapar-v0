@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "generate:guide": "node scripts/generate-user-guide.mjs",
+    "prebuild": "npm run generate:guide",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
@@ -12,12 +14,15 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@zxing/browser": "0.1.5",
     "axios": "^1.13.2",
     "lucide-react": "^0.552.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-hot-toast": "^2.6.0",
-    "react-router-dom": "^7.9.5",
+    "react-router-dom": "^7.18.5",
     "recharts": "^3.3.0",
     "zustand": "^5.0.8"
   },

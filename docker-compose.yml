@@ -30,8 +30,25 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL}
       JWT_SECRET: ${JWT_SECRET}
+      BILL_SIGNING_SECRET: ${BILL_SIGNING_SECRET:-}
+      FIRST_ADMIN_BOOTSTRAP_PASSWORD: ${FIRST_ADMIN_BOOTSTRAP_PASSWORD:-}
       PORT: ${PORT:-4000}
       NODE_ENV: production
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_DISABLE_POSTFIX: "1"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
 
   web:
     build:
@@ -44,3 +61,4 @@ services:
 
 volumes:
   pgdata:
+  pgadmin_data:

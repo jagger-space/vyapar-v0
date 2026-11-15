@@ -1,9 +1,10 @@
 import { ZodError } from "zod";
 
-export const httpError = (status, code, message) => {
+export const httpError = (status, code, message, details = {}) => {
   const error = new Error(message);
   error.statusCode = status;
   error.errorCode = code;
+  error.details = details;
   error.isHttpError = true;
   return error;
 };
@@ -14,6 +15,7 @@ export const errorHandler = (error, request, reply) => {
       error: {
         code: error.errorCode,
         message: error.message,
+        ...error.details,
       },
     });
   }

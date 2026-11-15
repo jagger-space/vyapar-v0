@@ -1,66 +1,94 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
-import { CheckCircle2, CircleX, LoaderCircle, Store } from "lucide-react";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import { LoaderCircle } from "lucide-react";
+import BrandLogo from "./components/BrandLogo.jsx";
+import Layout from "./components/Layout.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import { useAuthStore } from "./contexts/authStore.js";
+import BillDetail from "./pages/BillDetail.jsx";
+import Bills from "./pages/Bills.jsx";
+import Categories from "./pages/Categories.jsx";
+import Inventory from "./pages/Inventory.jsx";
+import Login from "./pages/Login.jsx";
+import POS from "./pages/POS.jsx";
+import Settings from "./pages/Settings.jsx";
+import SetupAdmin from "./pages/SetupAdmin.jsx";
+import Signup from "./pages/Signup.jsx";
+import Users from "./pages/Users.jsx";
+
+const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
+const Insights = lazy(() => import("./pages/Insights.jsx"));
+const VerifyBill = lazy(() => import("./pages/VerifyBill.jsx"));
+const VerificationHistory = lazy(() => import("./pages/VerificationHistory.jsx"));
+
+function RoleHome() {
+  const role = useAuthStore((state) => state.user?.role);
+  return <Navigate to={role === "ADMIN" ? "/dashboard" : "/pos"} replace />;
+}
 
 function App() {
-  const [status, setStatus] = useState("loading");
+  const hydrate = useAuthStore((state) => state.hydrate);
+  const hasHydrated = useAuthStore((state) => state.hasHydrated);
 
   useEffect(() => {
-    const controller = new AbortController();
+    void hydrate();
+  }, [hydrate]);
 
-    axios
-      .get("/api/health", { signal: controller.signal })
-      .then(({ data }) => setStatus(data?.ok ? "online" : "offline"))
-      .catch((error) => {
-        if (error.code !== "ERR_CANCELED") {
-          setStatus("offline");
-        }
-      });
-
-    return () => controller.abort();
-  }, []);
-
-  const statusView = {
-    loading: {
-      icon: <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" />,
-      label: "Checking API",
-      classes: "bg-slate-100 text-slate-700",
-    },
-    online: {
-      icon: <CheckCircle2 className="h-5 w-5" aria-hidden="true" />,
-      label: "API online",
-      classes: "bg-emerald-100 text-emerald-800",
-    },
-    offline: {
-      icon: <CircleX className="h-5 w-5" aria-hidden="true" />,
-      label: "API unavailable",
-      classes: "bg-red-100 text-red-800",
-    },
-  }[status];
+  if (!hasHydrated) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,_#ffc09a_0,_#ff9c70_35%,_#1017b8_100%)] px-4">
+        <div className="text-center" role="status" aria-live="polite">
+          <BrandLogo className="mx-auto h-16 w-16 rounded-2xl shadow-xl" />
+          <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-white">
+            <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+            Restoring SpareOX POS…
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-slate-950 px-6 py-12 text-slate-100">
-      <section className="w-full max-w-xl rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl shadow-black/30 sm:p-12">
-        <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400 text-slate-950">
-          <Store className="h-8 w-8" aria-hidden="true" />
-        </div>
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">
-          Local commerce
-        </p>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Shop POS</h1>
-        <p className="mt-5 max-w-md text-lg leading-8 text-slate-300">
-          Your LAN-ready point-of-sale workspace is running. Add features in the prepared backend and frontend modules.
-        </p>
-        <div
-          className={`mt-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${statusView.classes}`}
-          role="status"
-          aria-live="polite"
-        >
-          {statusView.icon}
-          {statusView.label}
-        </div>
-      </section>
-    </main>
+    <BrowserRouter>
+      <Suspense fallback={<div className="grid min-h-screen place-items-center bg-slate-100 text-sm font-semibold text-slate-500">Loading dashboard…</div>}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/setup-admin" element={<SetupAdmin />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route element={<Layout />}>
+              <Route index element={<RoleHome />} />
+              <Route path="pos" element={<POS />} />
+              <Route path="inventory" element={<Inventory />} />
+              <Route path="bills" element={<Bills />} />
+              <Route path="bills/:id" element={<BillDetail />} />
+              <Route path="verify-bill" element={<VerifyBill />} />
+              <Route path="settings" element={<Settings />} />
+
+              <Route element={<ProtectedRoute roles={["ADMIN"]} />}>
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="users" element={<Users />} />
+                <Route path="categories" element={<Categories />} />
+                <Route path="insights" element={<Insights />} />
+                <Route path="verification-history" element={<VerificationHistory />} />
+              </Route>
+            </Route>
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3500,
+          style: { borderRadius: "12px", color: "#0f172a" },
+        }}
+      />
+    </BrowserRouter>
   );
 }
 
